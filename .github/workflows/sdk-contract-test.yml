@@ -68,6 +68,10 @@ jobs:
       - name: (A) Build candidate SDK
         run: dotnet build saasus-sdk-csharp.csproj --configuration Release
 
+      # Unit tests that need no mock server, such as the User-Agent hook.
+      - name: Unit tests
+        run: dotnet test tests/Unit/SaaSusSdk.Unit.Tests.csproj --configuration Release
+
       # The generated ApiClient overwrites the Authorization header with a
       # SaaSus SigV1 signature, which no spec declares a scheme for, so the mock
       # would answer 401 to every operation. The real API accepts the signature,

@@ -6,6 +6,10 @@ using RestSharp.Authenticators;
 
 namespace SaaSus
 {
+    // Appends the SDK identifier to User-Agent. It is set as request.Authenticator, which
+    // RestSharp uses instead of client.Options.Authenticator, so an authenticator set on the
+    // client options does not run for SaaSus API requests. SaaSus requests are signed in
+    // InterceptRequest and do not use RestSharp authenticators.
     internal sealed class SdkUserAgent : IAuthenticator
     {
         internal static readonly SdkUserAgent Instance = new SdkUserAgent();

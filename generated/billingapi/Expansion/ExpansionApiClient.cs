@@ -22,6 +22,8 @@ namespace billingapi.Client
                 // Authorization ヘッダーの追加
                 string sig = WithSaasusSigV1(request, this._baseUrl);
                 request.AddHeader("Authorization", sig);
+                // User-Agent に SDK の識別子を追記する。RestSharp はクライアントの Options.Authenticator より
+                // request.Authenticator を優先するため、利用者が Options.Authenticator を設定しても実行されない。
                 request.Authenticator = global::SaaSus.SdkUserAgent.Instance;
             }
             catch (Exception ex)
