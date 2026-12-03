@@ -11,4 +11,5 @@ obj/
 !/.github/workflows/publish-nuget.yml
 !/.github/workflows/test-publish-nuget.yml
 !/.github/workflows/sdk-contract-test.yml
+!/.github/workflows/sdk-unit-test.yml
 !/.github/workflows/api-compat.yml
