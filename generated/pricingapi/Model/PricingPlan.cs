@@ -43,9 +43,10 @@ namespace pricingapi.Model
         /// <param name="displayName">Pricing plan display name (required).</param>
         /// <param name="description">Pricing plan description (required).</param>
         /// <param name="used">Pricing plan used settings (required).</param>
+        /// <param name="meteringUnitLimits">Configured usage limits. The list is empty when no limits are configured. (required).</param>
         /// <param name="pricingMenus">pricingMenus (required).</param>
         /// <param name="id">Universally Unique Identifier (required).</param>
-        public PricingPlan(string name = default(string), string displayName = default(string), string description = default(string), bool used = default(bool), List<PricingMenu> pricingMenus = default(List<PricingMenu>), string id = default(string))
+        public PricingPlan(string name = default(string), string displayName = default(string), string description = default(string), bool used = default(bool), List<MeteringUnitLimit> meteringUnitLimits = default(List<MeteringUnitLimit>), List<PricingMenu> pricingMenus = default(List<PricingMenu>), string id = default(string))
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -66,6 +67,12 @@ namespace pricingapi.Model
             }
             this.Description = description;
             this.Used = used;
+            // to ensure "meteringUnitLimits" is required (not null)
+            if (meteringUnitLimits == null)
+            {
+                throw new ArgumentNullException("meteringUnitLimits is a required property for PricingPlan and cannot be null");
+            }
+            this.MeteringUnitLimits = meteringUnitLimits;
             // to ensure "pricingMenus" is required (not null)
             if (pricingMenus == null)
             {
@@ -113,6 +120,13 @@ namespace pricingapi.Model
         public bool Used { get; set; }
 
         /// <summary>
+        /// Configured usage limits. The list is empty when no limits are configured.
+        /// </summary>
+        /// <value>Configured usage limits. The list is empty when no limits are configured.</value>
+        [DataMember(Name = "metering_unit_limits", IsRequired = true, EmitDefaultValue = true)]
+        public List<MeteringUnitLimit> MeteringUnitLimits { get; set; }
+
+        /// <summary>
         /// Gets or Sets PricingMenus
         /// </summary>
         [DataMember(Name = "pricing_menus", IsRequired = true, EmitDefaultValue = true)]
@@ -138,6 +152,7 @@ namespace pricingapi.Model
             sb.Append("  DisplayName: ").Append(DisplayName).Append("\n");
             sb.Append("  Description: ").Append(Description).Append("\n");
             sb.Append("  Used: ").Append(Used).Append("\n");
+            sb.Append("  MeteringUnitLimits: ").Append(MeteringUnitLimits).Append("\n");
             sb.Append("  PricingMenus: ").Append(PricingMenus).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("}\n");
@@ -195,6 +210,12 @@ namespace pricingapi.Model
                     this.Used.Equals(input.Used)
                 ) && 
                 (
+                    this.MeteringUnitLimits == input.MeteringUnitLimits ||
+                    this.MeteringUnitLimits != null &&
+                    input.MeteringUnitLimits != null &&
+                    this.MeteringUnitLimits.SequenceEqual(input.MeteringUnitLimits)
+                ) && 
+                (
                     this.PricingMenus == input.PricingMenus ||
                     this.PricingMenus != null &&
                     input.PricingMenus != null &&
@@ -229,6 +250,10 @@ namespace pricingapi.Model
                     hashCode = (hashCode * 59) + this.Description.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.Used.GetHashCode();
+                if (this.MeteringUnitLimits != null)
+                {
+                    hashCode = (hashCode * 59) + this.MeteringUnitLimits.GetHashCode();
+                }
                 if (this.PricingMenus != null)
                 {
                     hashCode = (hashCode * 59) + this.PricingMenus.GetHashCode();

@@ -41,7 +41,8 @@ namespace authapi.Model
         /// </summary>
         /// <param name="subject">Title (required).</param>
         /// <param name="message">Message (required).</param>
-        public MessageTemplate(string subject = default(string), string message = default(string))
+        /// <param name="htmlMessage">HTML message Only available for the user invitation email (invite_tenant_user). If set, the email is sent with both the message and the HTML message. The message is also required when the HTML message is set. .</param>
+        public MessageTemplate(string subject = default(string), string message = default(string), string htmlMessage = default(string))
         {
             // to ensure "subject" is required (not null)
             if (subject == null)
@@ -55,6 +56,7 @@ namespace authapi.Model
                 throw new ArgumentNullException("message is a required property for MessageTemplate and cannot be null");
             }
             this.Message = message;
+            this.HtmlMessage = htmlMessage;
         }
 
         /// <summary>
@@ -74,6 +76,14 @@ namespace authapi.Model
         public string Message { get; set; }
 
         /// <summary>
+        /// HTML message Only available for the user invitation email (invite_tenant_user). If set, the email is sent with both the message and the HTML message. The message is also required when the HTML message is set. 
+        /// </summary>
+        /// <value>HTML message Only available for the user invitation email (invite_tenant_user). If set, the email is sent with both the message and the HTML message. The message is also required when the HTML message is set. </value>
+        /// <example>&lt;p&gt;You have been invited to join {tenant_name}.&lt;/p&gt;&lt;p&gt;&lt;a href&#x3D;&quot;{invitation_url}&quot;&gt;Accept the invitation&lt;/a&gt;&lt;/p&gt;</example>
+        [DataMember(Name = "html_message", EmitDefaultValue = false)]
+        public string HtmlMessage { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -83,6 +93,7 @@ namespace authapi.Model
             sb.Append("class MessageTemplate {\n");
             sb.Append("  Subject: ").Append(Subject).Append("\n");
             sb.Append("  Message: ").Append(Message).Append("\n");
+            sb.Append("  HtmlMessage: ").Append(HtmlMessage).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -127,6 +138,11 @@ namespace authapi.Model
                     this.Message == input.Message ||
                     (this.Message != null &&
                     this.Message.Equals(input.Message))
+                ) && 
+                (
+                    this.HtmlMessage == input.HtmlMessage ||
+                    (this.HtmlMessage != null &&
+                    this.HtmlMessage.Equals(input.HtmlMessage))
                 );
         }
 
@@ -146,6 +162,10 @@ namespace authapi.Model
                 if (this.Message != null)
                 {
                     hashCode = (hashCode * 59) + this.Message.GetHashCode();
+                }
+                if (this.HtmlMessage != null)
+                {
+                    hashCode = (hashCode * 59) + this.HtmlMessage.GetHashCode();
                 }
                 return hashCode;
             }

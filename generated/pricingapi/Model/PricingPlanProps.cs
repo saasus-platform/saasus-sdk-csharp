@@ -44,7 +44,8 @@ namespace pricingapi.Model
         /// <param name="displayName">Pricing plan display name (required).</param>
         /// <param name="description">Pricing plan description (required).</param>
         /// <param name="used">Pricing plan used settings (required).</param>
-        public PricingPlanProps(List<PricingMenu> pricingMenus = default(List<PricingMenu>), string name = default(string), string displayName = default(string), string description = default(string), bool used = default(bool))
+        /// <param name="meteringUnitLimits">Configured usage limits. The list is empty when no limits are configured. (required).</param>
+        public PricingPlanProps(List<PricingMenu> pricingMenus = default(List<PricingMenu>), string name = default(string), string displayName = default(string), string description = default(string), bool used = default(bool), List<MeteringUnitLimit> meteringUnitLimits = default(List<MeteringUnitLimit>))
         {
             // to ensure "pricingMenus" is required (not null)
             if (pricingMenus == null)
@@ -71,6 +72,12 @@ namespace pricingapi.Model
             }
             this.Description = description;
             this.Used = used;
+            // to ensure "meteringUnitLimits" is required (not null)
+            if (meteringUnitLimits == null)
+            {
+                throw new ArgumentNullException("meteringUnitLimits is a required property for PricingPlanProps and cannot be null");
+            }
+            this.MeteringUnitLimits = meteringUnitLimits;
         }
 
         /// <summary>
@@ -112,6 +119,13 @@ namespace pricingapi.Model
         public bool Used { get; set; }
 
         /// <summary>
+        /// Configured usage limits. The list is empty when no limits are configured.
+        /// </summary>
+        /// <value>Configured usage limits. The list is empty when no limits are configured.</value>
+        [DataMember(Name = "metering_unit_limits", IsRequired = true, EmitDefaultValue = true)]
+        public List<MeteringUnitLimit> MeteringUnitLimits { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -124,6 +138,7 @@ namespace pricingapi.Model
             sb.Append("  DisplayName: ").Append(DisplayName).Append("\n");
             sb.Append("  Description: ").Append(Description).Append("\n");
             sb.Append("  Used: ").Append(Used).Append("\n");
+            sb.Append("  MeteringUnitLimits: ").Append(MeteringUnitLimits).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -183,6 +198,12 @@ namespace pricingapi.Model
                 (
                     this.Used == input.Used ||
                     this.Used.Equals(input.Used)
+                ) && 
+                (
+                    this.MeteringUnitLimits == input.MeteringUnitLimits ||
+                    this.MeteringUnitLimits != null &&
+                    input.MeteringUnitLimits != null &&
+                    this.MeteringUnitLimits.SequenceEqual(input.MeteringUnitLimits)
                 );
         }
 
@@ -212,6 +233,10 @@ namespace pricingapi.Model
                     hashCode = (hashCode * 59) + this.Description.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.Used.GetHashCode();
+                if (this.MeteringUnitLimits != null)
+                {
+                    hashCode = (hashCode * 59) + this.MeteringUnitLimits.GetHashCode();
+                }
                 return hashCode;
             }
         }
