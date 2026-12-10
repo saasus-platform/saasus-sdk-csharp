@@ -59,6 +59,7 @@ Class | Method | HTTP request | Description
  - [Model.MeteringUnitDateCount](docs/MeteringUnitDateCount.md)
  - [Model.MeteringUnitDateCounts](docs/MeteringUnitDateCounts.md)
  - [Model.MeteringUnitDatePeriodCounts](docs/MeteringUnitDatePeriodCounts.md)
+ - [Model.MeteringUnitLimit](docs/MeteringUnitLimit.md)
  - [Model.MeteringUnitMonthCount](docs/MeteringUnitMonthCount.md)
  - [Model.MeteringUnitMonthCounts](docs/MeteringUnitMonthCounts.md)
  - [Model.MeteringUnitProps](docs/MeteringUnitProps.md)

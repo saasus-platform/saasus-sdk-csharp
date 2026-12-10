@@ -34,6 +34,7 @@ namespace authapi.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateSignInSettingsParam" /> class.
         /// </summary>
+        /// <param name="pkceSettings">pkceSettings.</param>
         /// <param name="passwordPolicy">passwordPolicy.</param>
         /// <param name="deviceConfiguration">deviceConfiguration.</param>
         /// <param name="mfaConfiguration">mfaConfiguration.</param>
@@ -41,8 +42,9 @@ namespace authapi.Model
         /// <param name="accountVerification">accountVerification.</param>
         /// <param name="selfRegist">selfRegist.</param>
         /// <param name="refreshTokenValidity">refreshTokenValidity.</param>
-        public UpdateSignInSettingsParam(PasswordPolicy passwordPolicy = default(PasswordPolicy), DeviceConfiguration deviceConfiguration = default(DeviceConfiguration), MfaConfiguration mfaConfiguration = default(MfaConfiguration), RecaptchaProps recaptchaProps = default(RecaptchaProps), AccountVerification accountVerification = default(AccountVerification), SelfRegist selfRegist = default(SelfRegist), RefreshTokenValidity refreshTokenValidity = default(RefreshTokenValidity))
+        public UpdateSignInSettingsParam(PkceSettings pkceSettings = default(PkceSettings), PasswordPolicy passwordPolicy = default(PasswordPolicy), DeviceConfiguration deviceConfiguration = default(DeviceConfiguration), MfaConfiguration mfaConfiguration = default(MfaConfiguration), RecaptchaProps recaptchaProps = default(RecaptchaProps), AccountVerification accountVerification = default(AccountVerification), SelfRegist selfRegist = default(SelfRegist), RefreshTokenValidity refreshTokenValidity = default(RefreshTokenValidity))
         {
+            this.PkceSettings = pkceSettings;
             this.PasswordPolicy = passwordPolicy;
             this.DeviceConfiguration = deviceConfiguration;
             this.MfaConfiguration = mfaConfiguration;
@@ -51,6 +53,12 @@ namespace authapi.Model
             this.SelfRegist = selfRegist;
             this.RefreshTokenValidity = refreshTokenValidity;
         }
+
+        /// <summary>
+        /// Gets or Sets PkceSettings
+        /// </summary>
+        [DataMember(Name = "pkce_settings", EmitDefaultValue = false)]
+        public PkceSettings PkceSettings { get; set; }
 
         /// <summary>
         /// Gets or Sets PasswordPolicy
@@ -102,6 +110,7 @@ namespace authapi.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class UpdateSignInSettingsParam {\n");
+            sb.Append("  PkceSettings: ").Append(PkceSettings).Append("\n");
             sb.Append("  PasswordPolicy: ").Append(PasswordPolicy).Append("\n");
             sb.Append("  DeviceConfiguration: ").Append(DeviceConfiguration).Append("\n");
             sb.Append("  MfaConfiguration: ").Append(MfaConfiguration).Append("\n");
@@ -144,6 +153,11 @@ namespace authapi.Model
                 return false;
             }
             return 
+                (
+                    this.PkceSettings == input.PkceSettings ||
+                    (this.PkceSettings != null &&
+                    this.PkceSettings.Equals(input.PkceSettings))
+                ) && 
                 (
                     this.PasswordPolicy == input.PasswordPolicy ||
                     (this.PasswordPolicy != null &&
@@ -190,6 +204,10 @@ namespace authapi.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
+                if (this.PkceSettings != null)
+                {
+                    hashCode = (hashCode * 59) + this.PkceSettings.GetHashCode();
+                }
                 if (this.PasswordPolicy != null)
                 {
                     hashCode = (hashCode * 59) + this.PasswordPolicy.GetHashCode();
