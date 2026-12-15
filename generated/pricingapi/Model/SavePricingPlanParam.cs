@@ -43,7 +43,8 @@ namespace pricingapi.Model
         /// <param name="displayName">Pricing plan display name (required).</param>
         /// <param name="description">Pricing plan description (required).</param>
         /// <param name="menuIds">Menu ID to be added to the pricing plan (required).</param>
-        public SavePricingPlanParam(string name = default(string), string displayName = default(string), string description = default(string), List<string> menuIds = default(List<string>))
+        /// <param name="meteringUnitLimits">Usage limits independent of billing. On update, omit to preserve, send an empty array to clear, or provide the complete replacement list..</param>
+        public SavePricingPlanParam(string name = default(string), string displayName = default(string), string description = default(string), List<string> menuIds = default(List<string>), List<MeteringUnitLimit> meteringUnitLimits = default(List<MeteringUnitLimit>))
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -69,6 +70,7 @@ namespace pricingapi.Model
                 throw new ArgumentNullException("menuIds is a required property for SavePricingPlanParam and cannot be null");
             }
             this.MenuIds = menuIds;
+            this.MeteringUnitLimits = meteringUnitLimits;
         }
 
         /// <summary>
@@ -103,6 +105,13 @@ namespace pricingapi.Model
         public List<string> MenuIds { get; set; }
 
         /// <summary>
+        /// Usage limits independent of billing. On update, omit to preserve, send an empty array to clear, or provide the complete replacement list.
+        /// </summary>
+        /// <value>Usage limits independent of billing. On update, omit to preserve, send an empty array to clear, or provide the complete replacement list.</value>
+        [DataMember(Name = "metering_unit_limits", EmitDefaultValue = false)]
+        public List<MeteringUnitLimit> MeteringUnitLimits { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -114,6 +123,7 @@ namespace pricingapi.Model
             sb.Append("  DisplayName: ").Append(DisplayName).Append("\n");
             sb.Append("  Description: ").Append(Description).Append("\n");
             sb.Append("  MenuIds: ").Append(MenuIds).Append("\n");
+            sb.Append("  MeteringUnitLimits: ").Append(MeteringUnitLimits).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -169,6 +179,12 @@ namespace pricingapi.Model
                     this.MenuIds != null &&
                     input.MenuIds != null &&
                     this.MenuIds.SequenceEqual(input.MenuIds)
+                ) && 
+                (
+                    this.MeteringUnitLimits == input.MeteringUnitLimits ||
+                    this.MeteringUnitLimits != null &&
+                    input.MeteringUnitLimits != null &&
+                    this.MeteringUnitLimits.SequenceEqual(input.MeteringUnitLimits)
                 );
         }
 
@@ -196,6 +212,10 @@ namespace pricingapi.Model
                 if (this.MenuIds != null)
                 {
                     hashCode = (hashCode * 59) + this.MenuIds.GetHashCode();
+                }
+                if (this.MeteringUnitLimits != null)
+                {
+                    hashCode = (hashCode * 59) + this.MeteringUnitLimits.GetHashCode();
                 }
                 return hashCode;
             }
