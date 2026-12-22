@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "models": [
+    {
+      "file": "generated/authapi/Model/BasicInfo.cs",
+      "class": "BasicInfo",
+      "parameters": [
+        {
+          "name": "domainSetupStatus",
+          "property": "DomainSetupStatus",
+          "description": "Added after v1.13.18. Omitting it leaves the status unspecified."
+        },
+        {
+          "name": "domainSetupReasonCode",
+          "property": "DomainSetupReasonCode",
+          "description": "Added after v1.13.18. Omitting it leaves the reason unspecified."
+        }
+      ]
+    },
+    {
+      "file": "generated/authapi/Model/MessageTemplate.cs",
+      "class": "MessageTemplate",
+      "parameters": [
+        {
+          "name": "htmlMessage",
+          "property": "HtmlMessage",
+          "description": "Added after v1.13.18. Omitting it leaves the HTML message unspecified."
+        }
+      ]
+    },
+    {
+      "file": "generated/authapi/Model/SignInSettings.cs",
+      "class": "SignInSettings",
+      "parameters": [
+        {
+          "name": "pkceSettings",
+          "property": "PkceSettings",
+          "replacement": "new PkceSettings(false, \"\")",
+          "description": "Added after v1.13.18. The old constructor represents an environment where PKCE is not configured."
+        }
+      ]
+    },
+    {
+      "file": "generated/authapi/Model/UpdateSignInSettingsParam.cs",
+      "class": "UpdateSignInSettingsParam",
+      "parameters": [
+        {
+          "name": "pkceSettings",
+          "property": "PkceSettings",
+          "description": "Added after v1.13.18. Omitting it preserves the current PKCE settings."
+        }
+      ]
+    },
+    {
+      "file": "generated/pricingapi/Model/PricingPlan.cs",
+      "class": "PricingPlan",
+      "parameters": [
+        {
+          "name": "meteringUnitLimits",
+          "property": "MeteringUnitLimits",
+          "replacement": "new List<MeteringUnitLimit>()",
+          "description": "Added after v1.13.18. An empty response list means that no usage limits are configured."
+        }
+      ]
+    },
+    {
+      "file": "generated/pricingapi/Model/PricingPlanProps.cs",
+      "class": "PricingPlanProps",
+      "parameters": [
+        {
+          "name": "meteringUnitLimits",
+          "property": "MeteringUnitLimits",
+          "replacement": "new List<MeteringUnitLimit>()",
+          "description": "Added after v1.13.18. An empty response list means that no usage limits are configured."
+        }
+      ]
+    },
+    {
+      "file": "generated/pricingapi/Model/SavePricingPlanParam.cs",
+      "class": "SavePricingPlanParam",
+      "parameters": [
+        {
+          "name": "meteringUnitLimits",
+          "property": "MeteringUnitLimits",
+          "description": "Added after v1.13.18. Omitting it preserves the current usage limits; an empty array clears them."
+        }
+      ]
+    }
+  ]
+}
