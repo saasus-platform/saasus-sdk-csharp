@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**PkceSettings** | [**PkceSettings**](PkceSettings.md) |  | 
 **PasswordPolicy** | [**PasswordPolicy**](PasswordPolicy.md) |  | 
 **DeviceConfiguration** | [**DeviceConfiguration**](DeviceConfiguration.md) |  | 
 **MfaConfiguration** | [**MfaConfiguration**](MfaConfiguration.md) |  | 

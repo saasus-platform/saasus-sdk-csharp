@@ -4,6 +4,6 @@ namespace SaaSus
 {
     internal static class SdkVersion
     {
-        internal const string Value = "1.13.18";
+        internal const string Value = "1.13.22";
     }
 }
