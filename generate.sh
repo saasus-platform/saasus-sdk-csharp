@@ -4,6 +4,11 @@ if [ "$#" -ge 1 ]; then
   sh ./update-version.sh "$1" || exit 1
 fi
 
+if ! command -v python3 >/dev/null 2>&1; then
+    echo "python3 is required to preserve generated model constructor compatibility" >&2
+    exit 1
+fi
+
 # 生成するモジュール名の配列
 MODULES=("auth" "pricing" "billing" "awsmarketplace" "integration" "apilog" "communication" )
 
@@ -129,6 +134,8 @@ do
     fi
     echo "copy ${module} success"
 done
+
+python3 tools/preserve_model_constructors.py . || exit 1
 
 # 一時ディレクトリを削除
 rm -rf "${BASE_TEMP_DIR}"
