@@ -142,6 +142,7 @@ namespace pricingapi.Model
         /// <value>Upper limit</value>
         /// <example>100</example>
         [DataMember(Name = "upper_count", IsRequired = true, EmitDefaultValue = true)]
+        [Obsolete]
         public int UpperCount { get; set; }
 
         /// <summary>

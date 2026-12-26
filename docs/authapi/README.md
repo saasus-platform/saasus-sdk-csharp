@@ -170,6 +170,7 @@ Class | Method | HTTP request | Description
  - [Model.NewDeviceMetadata](docs/NewDeviceMetadata.md)
  - [Model.NotificationMessages](docs/NotificationMessages.md)
  - [Model.PasswordPolicy](docs/PasswordPolicy.md)
+ - [Model.PkceSettings](docs/PkceSettings.md)
  - [Model.PlanHistories](docs/PlanHistories.md)
  - [Model.PlanHistory](docs/PlanHistory.md)
  - [Model.PlanReservation](docs/PlanReservation.md)

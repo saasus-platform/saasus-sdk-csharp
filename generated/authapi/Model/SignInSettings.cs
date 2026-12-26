@@ -39,6 +39,7 @@ namespace authapi.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="SignInSettings" /> class.
         /// </summary>
+        /// <param name="pkceSettings">pkceSettings (required).</param>
         /// <param name="passwordPolicy">passwordPolicy (required).</param>
         /// <param name="deviceConfiguration">deviceConfiguration (required).</param>
         /// <param name="mfaConfiguration">mfaConfiguration (required).</param>
@@ -47,8 +48,14 @@ namespace authapi.Model
         /// <param name="selfRegist">selfRegist (required).</param>
         /// <param name="identityProviderConfiguration">identityProviderConfiguration (required).</param>
         /// <param name="refreshTokenValidity">refreshTokenValidity (required).</param>
-        public SignInSettings(PasswordPolicy passwordPolicy = default(PasswordPolicy), DeviceConfiguration deviceConfiguration = default(DeviceConfiguration), MfaConfiguration mfaConfiguration = default(MfaConfiguration), RecaptchaProps recaptchaProps = default(RecaptchaProps), AccountVerification accountVerification = default(AccountVerification), SelfRegist selfRegist = default(SelfRegist), IdentityProviderConfiguration identityProviderConfiguration = default(IdentityProviderConfiguration), RefreshTokenValidity refreshTokenValidity = default(RefreshTokenValidity))
+        public SignInSettings(PkceSettings pkceSettings = default(PkceSettings), PasswordPolicy passwordPolicy = default(PasswordPolicy), DeviceConfiguration deviceConfiguration = default(DeviceConfiguration), MfaConfiguration mfaConfiguration = default(MfaConfiguration), RecaptchaProps recaptchaProps = default(RecaptchaProps), AccountVerification accountVerification = default(AccountVerification), SelfRegist selfRegist = default(SelfRegist), IdentityProviderConfiguration identityProviderConfiguration = default(IdentityProviderConfiguration), RefreshTokenValidity refreshTokenValidity = default(RefreshTokenValidity))
         {
+            // to ensure "pkceSettings" is required (not null)
+            if (pkceSettings == null)
+            {
+                throw new ArgumentNullException("pkceSettings is a required property for SignInSettings and cannot be null");
+            }
+            this.PkceSettings = pkceSettings;
             // to ensure "passwordPolicy" is required (not null)
             if (passwordPolicy == null)
             {
@@ -98,6 +105,12 @@ namespace authapi.Model
             }
             this.RefreshTokenValidity = refreshTokenValidity;
         }
+
+        /// <summary>
+        /// Gets or Sets PkceSettings
+        /// </summary>
+        [DataMember(Name = "pkce_settings", IsRequired = true, EmitDefaultValue = true)]
+        public PkceSettings PkceSettings { get; set; }
 
         /// <summary>
         /// Gets or Sets PasswordPolicy
@@ -155,6 +168,7 @@ namespace authapi.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class SignInSettings {\n");
+            sb.Append("  PkceSettings: ").Append(PkceSettings).Append("\n");
             sb.Append("  PasswordPolicy: ").Append(PasswordPolicy).Append("\n");
             sb.Append("  DeviceConfiguration: ").Append(DeviceConfiguration).Append("\n");
             sb.Append("  MfaConfiguration: ").Append(MfaConfiguration).Append("\n");
@@ -198,6 +212,11 @@ namespace authapi.Model
                 return false;
             }
             return 
+                (
+                    this.PkceSettings == input.PkceSettings ||
+                    (this.PkceSettings != null &&
+                    this.PkceSettings.Equals(input.PkceSettings))
+                ) && 
                 (
                     this.PasswordPolicy == input.PasswordPolicy ||
                     (this.PasswordPolicy != null &&
@@ -249,6 +268,10 @@ namespace authapi.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
+                if (this.PkceSettings != null)
+                {
+                    hashCode = (hashCode * 59) + this.PkceSettings.GetHashCode();
+                }
                 if (this.PasswordPolicy != null)
                 {
                     hashCode = (hashCode * 59) + this.PasswordPolicy.GetHashCode();
